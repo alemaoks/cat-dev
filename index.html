@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cat Dev — Do Zero ao Profissional</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="matrix-canvas"></canvas>
+<div class="radial-bg"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" onclick="navigate('home')">
+      <img src="logo.png" class="logo-img" alt="Cat Dev Logo"><span class="logo-text">CAT DEV</span>
+    </a>
+    <div class="nav-links">
+      <span class="nav-link" data-page="home" onclick="navigate('home')">Home</span>
+      <span class="nav-link" data-page="cursos" onclick="navigate('cursos')">Cursos</span>
+      <button class="nav-login-btn" onclick="navigate('login')">Login</button>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <span class="mobile-link" data-page="home" onclick="navigate('home');closeMenu()">Home</span>
+  <span class="mobile-link" data-page="cursos" onclick="navigate('cursos');closeMenu()">Cursos</span>
+  <span class="mobile-link" data-page="login" onclick="navigate('login');closeMenu()">Login / Criar Conta</span>
+</div>
+
+<div id="app">
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="smoke-bg"></div>
+    <div class="hero-logo"><img src="logo.png" class="hero-logo-img" alt="Cat Dev"></div>
+    <h1 class="hero-title">CAT DEV</h1>
+    <p class="hero-sub">Aprenda programação com os melhores cursos. Do zero ao profissional.</p>
+    <div class="search-wrap" style="width:100%">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="home-search" placeholder="Pesquisar cursos de programação..." onkeydown="if(event.key==='Enter')homeSearch()">
+        <button class="search-btn" onclick="homeSearch()">Buscar</button>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="navigate('cursos')">🚀 Ver Cursos</button>
+      <button class="btn-outline" onclick="navigate('login')">✨ Criar Conta</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title"><span class="grad-text">Cursos em Destaque</span></h2>
+      <div class="section-line"></div>
+      <p class="section-sub">Os cursos mais populares da plataforma, escolhidos pelos nossos alunos</p>
+      <div class="course-grid" id="featured-grid"></div>
+      <div style="text-align:center;margin-top:2.5rem">
+        <button class="btn-primary" onclick="navigate('cursos')">Ver Todos os Cursos →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo"><img src="logo.png" class="footer-logo-img" alt="Cat Dev"> CAT DEV</div>
+    <p class="footer-copy">© 2026 Cat Dev. Todos os direitos reservados.</p>
+  </footer>
+</div>
+
+<!-- COURSES PAGE -->
+<div id="page-cursos" class="page">
+  <div class="section" style="padding-top:8rem">
+    <div class="container">
+      <h2 class="section-title"><span class="grad-text">Nossos Cursos</span></h2>
+      <div class="section-line"></div>
+      <div class="search-wrap" style="margin-bottom:2rem">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="course-search" placeholder="Pesquisar cursos de programação..." oninput="filterCourses()" onkeydown="if(event.key==='Enter')filterCourses()">
+          <button class="search-btn" onclick="filterCourses()">Buscar</button>
+        </div>
+      </div>
+      <div class="filter-chips" id="filter-chips">
+        <button class="chip active" data-cat="all" onclick="setFilter('all',this)">Todos</button>
+        <button class="chip" data-cat="Backend" onclick="setFilter('Backend',this)">Backend</button>
+        <button class="chip" data-cat="Frontend" onclick="setFilter('Frontend',this)">Frontend</button>
+        <button class="chip" data-cat="Mobile" onclick="setFilter('Mobile',this)">Mobile</button>
+        <button class="chip" data-cat="DevOps" onclick="setFilter('DevOps',this)">DevOps</button>
+      </div>
+      <div class="course-grid" id="courses-grid"></div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-logo"><img src="logo.png" class="footer-logo-img" alt="Cat Dev"> CAT DEV</div>
+    <p class="footer-copy">© 2026 Cat Dev. Todos os direitos reservados.</p>
+  </footer>
+</div>
+
+<!-- COURSE DETAIL PAGE -->
+<div id="page-detail" class="page">
+  <div class="detail-page" id="detail-content"></div>
+  <footer>
+    <div class="footer-logo"><img src="logo.png" class="footer-logo-img" alt="Cat Dev"> CAT DEV</div>
+    <p class="footer-copy">© 2026 Cat Dev. Todos os direitos reservados.</p>
+  </footer>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="page-login" class="page">
+  <div class="login-page">
+    <div class="login-card">
+      <div class="login-logo"><img src="logo.png" class="login-logo-img" alt="Cat Dev"></div>
+      <h2 class="login-title"><span class="grad-text">CAT DEV</span></h2>
+      <div class="login-toggle">
+        <button class="toggle-btn active" id="btn-login" onclick="setAuthMode('login')">Entrar</button>
+        <button class="toggle-btn" id="btn-register" onclick="setAuthMode('register')">Criar Conta</button>
+      </div>
+      <div id="name-group" class="form-group" style="display:none">
+        <label class="form-label">Nome Completo</label>
+        <input type="text" class="form-input" placeholder="Seu nome" id="auth-name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" placeholder="seu@email.com" id="auth-email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Senha</label>
+        <input type="password" class="form-input" placeholder="••••••••" id="auth-password" style="padding-right:3rem">
+        <button class="eye-btn" onclick="togglePassword()" id="eye-btn">👁️</button>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem" onclick="handleAuth()" id="auth-submit">
+        Entrar na Plataforma
+      </button>
+      <p style="text-align:center;margin-top:1.25rem;color:var(--text-muted);font-size:0.9rem">
+        <span id="auth-switch-text">Não tem conta?</span>
+        <span style="color:var(--blue);cursor:pointer;font-weight:600;margin-left:0.3rem" onclick="setAuthMode(authMode==='login'?'register':'login')" id="auth-switch-link">Criar Conta</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
